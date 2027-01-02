@@ -38,13 +38,11 @@ class AuthorRepository extends ServiceEntityRepository
             ->createQuery('
                 SELECT a 
                 FROM App\Entity\Author a 
-                WHERE a.nbBooks BETWEEN :min AND :max 
-                ORDER BY a.nbBooks DESC
+                WHERE a.nb_books BETWEEN :min AND :max 
+                ORDER BY a.nb_books DESC
             ')
-            ->setParameters([
-                'min' => $min,
-                'max' => $max
-            ]);
+            ->setParameter('min', $min)
+            ->setParameter('max', $max);
 
         return $query->getResult();
     }
