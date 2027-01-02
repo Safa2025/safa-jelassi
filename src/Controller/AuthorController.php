@@ -90,7 +90,7 @@ class AuthorController extends AbstractController
     #[Route('/cleanup', name: 'author_cleanup')]
     public function cleanup(EntityManagerInterface $em, AuthorRepository $repo): Response
     {
-        $authors = $repo->findBy(['nbBooks' => 0]);
+        $authors = $repo->findBy(['nb_books' => 0]);
 
         foreach ($authors as $author) {
             $em->remove($author);
